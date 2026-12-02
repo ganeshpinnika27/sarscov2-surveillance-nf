@@ -15,11 +15,16 @@ process MAFFT_ALIGN {
     path 'versions.yml', emit: versions
 
     script:
-    // --keeplength and --addfragments align every genome onto the reference
-    // coordinate frame, so column positions stay comparable to Wuhan-1.
+    // --keeplength pins every sequence to the reference coordinate frame, so
+    // column positions stay comparable to Wuhan-1 and any insertion relative
+    // to it is dropped rather than shifting every downstream position.
+    //
+    // --add, not --addfragments: these are full-length genomes. --addfragments
+    // is for short reads and runs a far more expensive placement search, which
+    // on 63 complete genomes takes orders of magnitude longer for no benefit.
     """
     cat ${consensus} > all_consensus.fa
-    mafft --thread ${task.cpus} --keeplength --addfragments all_consensus.fa \\
+    mafft --thread ${task.cpus} --keeplength --add all_consensus.fa \\
         ${reference} > alignment.fa
 
     cat <<-END_VERSIONS > versions.yml

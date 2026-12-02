@@ -114,31 +114,64 @@ awk -F'\t' 'NR>1 {
   }' "$RAW/manifest.tsv" > "$RAW/.fastq_jobs.tsv"
 
 export RAW
+# Always returns 0. A transfer that fails must not abort the other 280 files,
+# so failures are reported and retried by the pass loop below instead.
 download_one() {
   IFS=$'\t' read -r dataset run url md5 <<< "$1"
   dest="$RAW/fastq/$dataset/$(basename "$url")"
+  checksum() {
+    if command -v md5sum >/dev/null; then md5sum "$1" | cut -d' ' -f1; else md5 -q "$1"; fi
+  }
   if [[ -s "$dest" ]]; then
-    if command -v md5sum >/dev/null; then have=$(md5sum "$dest" | cut -d' ' -f1); else have=$(md5 -q "$dest"); fi
-    [[ "$have" == "$md5" ]] && return 0
+    [[ "$(checksum "$dest")" == "$md5" ]] && return 0
     echo "  md5 mismatch, refetching $(basename "$dest")"
     rm -f "$dest"
   fi
   mkdir -p "$(dirname "$dest")"
   # ENA serves the same paths over https, which behaves better than ftp here.
-  curl -fsSL --retry 5 --retry-delay 5 -o "$dest.part" "${url/ftp:\/\//https://}"
-  if command -v md5sum >/dev/null; then have=$(md5sum "$dest.part" | cut -d' ' -f1); else have=$(md5 -q "$dest.part"); fi
-  if [[ "$have" != "$md5" ]]; then
-    echo "  FAILED md5 for $run: $(basename "$url")" >&2
+  if ! curl -fsSL --retry 5 --retry-delay 5 --speed-time 120 --speed-limit 1024 \
+        -o "$dest.part" "${url/ftp:\/\//https://}"; then
+    echo "  transfer failed: $run $(basename "$url")" >&2
     rm -f "$dest.part"
-    return 1
+    return 0
+  fi
+  if [[ "$(checksum "$dest.part")" != "$md5" ]]; then
+    echo "  md5 did not match after download: $run $(basename "$url")" >&2
+    rm -f "$dest.part"
+    return 0
   fi
   mv "$dest.part" "$dest"
 }
 export -f download_one
 
-# xargs keeps $JOBS transfers in flight; -I keeps whole lines intact.
-tr '\n' '\0' < "$RAW/.fastq_jobs.tsv" \
-  | xargs -0 -P "$JOBS" -I{} bash -c 'download_one "$@"' _ {}
+# Work through the list, then retry whatever is still missing. ENA drops
+# connections under load, so a couple of extra passes is normal.
+for pass in 1 2 3; do
+  remaining=0
+  : > "$RAW/.todo.tsv"
+  while IFS=$'\t' read -r dataset run url md5; do
+    dest="$RAW/fastq/$dataset/$(basename "$url")"
+    if [[ ! -s "$dest" ]]; then
+      printf '%s\t%s\t%s\t%s\n' "$dataset" "$run" "$url" "$md5" >> "$RAW/.todo.tsv"
+      remaining=$((remaining + 1))
+    fi
+  done < "$RAW/.fastq_jobs.tsv"
 
-rm -f "$RAW/.fastq_jobs.tsv"
+  [[ "$remaining" -eq 0 ]] && break
+  echo "  pass $pass: $remaining files to fetch"
+  tr '\n' '\0' < "$RAW/.todo.tsv" \
+    | xargs -0 -P "$JOBS" -I{} bash -c 'download_one "$@"' _ {} || true
+done
+
+# Report anything still missing rather than failing silently.
+still_missing=0
+while IFS=$'\t' read -r dataset run url md5; do
+  [[ -s "$RAW/fastq/$dataset/$(basename "$url")" ]] || still_missing=$((still_missing + 1))
+done < "$RAW/.fastq_jobs.tsv"
+
+rm -f "$RAW/.fastq_jobs.tsv" "$RAW/.todo.tsv"
 echo "done: $(find "$RAW/fastq" -name '*.fastq.gz' | wc -l | tr -d ' ') files, $(du -sh "$RAW/fastq" | cut -f1)"
+if [[ "$still_missing" -gt 0 ]]; then
+  echo "WARNING: $still_missing files could not be downloaded; rerun this script to retry" >&2
+  exit 1
+fi

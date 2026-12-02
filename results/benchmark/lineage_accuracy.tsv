@@ -1,0 +1,55 @@
+sample	dataset	truth_lineage_2021	called_lineage	called_expanded	truth_expanded	relationship	correct	exact_string_match	scorpio_call	pangolin_qc	nextclade_clade	nextclade_pango	nextclade_qc
+ERR5556343	voivoc	P.1	P.1	B.1.1.28.1	B.1.1.28.1	exact	yes	yes	Gamma (P.1-like)	pass	20J	P.1	good
+ERR5743893	voivoc	B.1.617.1	B.1.617.1	B.1.617.1	B.1.617.1	exact	yes	yes	B.1.617.1-like	pass	21B	B.1.617.1	mediocre
+ERR5743043	voivoc	B.1.617.2	B.1.617.2	B.1.617.2	B.1.617.2	exact	yes	yes	Delta (B.1.617.2-like)	fail	21J	B.1.617.2	bad
+ERR5771988	voivoc	B.1.617.1	B.1.617.1	B.1.617.1	B.1.617.1	exact	yes	yes	B.1.617.1-like	fail	21B	B.1.617.1	bad
+ERR5691945	voivoc	B.1.351	B.1.351	B.1.351	B.1.351	exact	yes	yes	Beta (B.1.351-like)	fail	20H	B.1.351	bad
+ERR5181310	voivoc	B.1.525	B.1	B.1	B.1.525	ancestor	no	no	Eta (B.1.525-like)	pass	21D	B.1.525	bad
+ERR5181360	voivoc	B.1.525	B.1	B.1	B.1.525	ancestor	no	no	Eta (B.1.525-like)	pass	21D	B.1.525	bad
+ERR5749609	voivoc	B.1.617.2	B.1.617.2	B.1.617.2	B.1.617.2	exact	yes	yes	Delta (B.1.617.2-like)	fail	21J	AY.103	bad
+SRR13422802	voivoc	B.1.427	B.1.427	B.1.427	B.1.427	exact	yes	yes	Epsilon (B.1.427-like)	pass	21C	B.1.427	good
+SRR13422799	voivoc	B.1.429	B.1.429	B.1.429	B.1.429	exact	yes	yes	Epsilon (B.1.429-like)	pass	21C	B.1.429	good
+SRR13500958	voivoc	P.2	P.2	B.1.1.28.2	B.1.1.28.2	exact	yes	yes	Zeta (P.2-like)	pass	20B	P.2	good
+SRR13606410	voivoc	P.2	P.2	B.1.1.28.2	B.1.1.28.2	exact	yes	yes	Zeta (P.2-like)	pass	20B	P.2	good
+SRR13511054	voivoc	B.1.526	B.1.526	B.1.526	B.1.526	exact	yes	yes	Iota (B.1.526-like)	pass	21F	B.1.526	good
+SRR13603869	voivoc	B.1.427	B.1.427	B.1.427	B.1.427	exact	yes	yes	Epsilon (B.1.427-like)	pass	21C	B.1.427	good
+SRR14241199	voivoc	B.1.526	B.1.526	B.1.526	B.1.526	exact	yes	yes	Iota (B.1.526-like)	pass	21F	B.1.526	mediocre
+ERR5405022	voivoc	B.1.1.7	B.1.1.7	B.1.1.7	B.1.1.7	exact	yes	yes	Alpha (B.1.1.7-like)	pass	20I	B.1.1.7	good
+SRR11915959	nonvoivoc	B.35	B.35	B.35	B.35	exact	yes	yes		pass	19A	B	bad
+SRR12751757	nonvoivoc	D.2	D.2	B.1.1.25.2	B.1.1.25.2	exact	yes	yes		pass	20F	D.2	mediocre
+SRR13129709	nonvoivoc	D.3	D.3	B.1.1.25.3	B.1.1.25.3	exact	yes	yes		pass	20B	B.1.1.25	good
+SRR12162365	nonvoivoc	B.1.1	B.1.1	B.1.1	B.1.1	exact	yes	yes		pass	20B	B.1.1	good
+SRR12530461	nonvoivoc	B.1.1.431	B.1.1	B.1.1	B.1.1.431	ancestor	no	no		pass	20B	B.1.1	good
+SRR11577968	nonvoivoc	B.1.320	B.1.320	B.1.320	B.1.320	exact	yes	yes		pass	20C	B.1.320	good
+SRR11494584	nonvoivoc	B.4.5	B.4.5	B.4.5	B.4.5	exact	yes	yes		pass	19A	B.4	good
+SRR13001544	nonvoivoc	B.1.199	B.1.199	B.1.199	B.1.199	exact	yes	yes		pass	20A	B.1	good
+SRR13195337	nonvoivoc	B.1.309	B.1.309	B.1.309	B.1.309	exact	yes	yes		pass	20C	B.1	good
+SRR13195265	nonvoivoc	B.1.1.205	B.1.1.205	B.1.1.205	B.1.1.205	exact	yes	yes		pass	20B	B.1.1.205	good
+SRR13195052	nonvoivoc	B.1.1.139	B.1.1.139	B.1.1.139	B.1.1.139	exact	yes	yes		pass	20B	B.1.1	good
+SRR13526755	nonvoivoc	B.1.1.418	B.1.1.418	B.1.1.418	B.1.1.418	exact	yes	yes		pass	20B	B.1.1.418	good
+SRR13527262	nonvoivoc	B.1.1.391	B.1.1.450	B.1.1.450	B.1.1.391	mismatch	no	no		pass	20B	B.1.1	good
+SRR13689874	nonvoivoc	B.1.1.512	B.1.1.512	B.1.1.512	B.1.1.512	exact	yes	yes		pass	20B	B.1.1	mediocre
+SRR13690340	nonvoivoc	B.1.232	B.1.232	B.1.232	B.1.232	exact	yes	yes		pass	20A	B.1	bad
+SRR13690003	nonvoivoc	B.1.2	B.1	B.1	B.1.2	ancestor	no	no		pass	20C	B.1	bad
+SRR12661075	nonvoivoc	B.1.452	B.1.452	B.1.452	B.1.452	exact	yes	yes		pass	20C	B.1	good
+SRR12763543	nonvoivoc	B.1.1.463	B.1.1.463	B.1.1.463	B.1.1.463	exact	yes	yes		pass	20B	B.1.1	good
+SRR12833927	nonvoivoc	B.1.1.514	B.1.1.514	B.1.1.514	B.1.1.514	exact	yes	yes		pass	20B	B.1.1	good
+SRR12833718	nonvoivoc	B.1.1.174	B.1.1.174	B.1.1.174	B.1.1.174	exact	yes	yes		pass	20B	B.1.1.174	bad
+SRR12192434	nonvoivoc	B.1.336	B.1.336	B.1.336	B.1.336	exact	yes	yes		pass	20C	B.1.336	good
+SRR13193342	nonvoivoc	B.1.578	B.1.578	B.1.578	B.1.578	exact	yes	yes		pass	20C	B.1.320	good
+SRR13373851	nonvoivoc	B.1.492	B.1.492	B.1.492	B.1.492	exact	yes	yes		pass	20C	B.1	good
+SRR13668148	nonvoivoc	B.1.570	B.1.570	B.1.570	B.1.570	exact	yes	yes		pass	20C	B.1.570	good
+SRR13297857	nonvoivoc	B.1.450	B.1	B.1	B.1.450	ancestor	no	no		pass	20C	B.1	good
+SRR12733606	nonvoivoc	B.1.390	B.1.390	B.1.390	B.1.390	exact	yes	yes		pass	20A	B.1	good
+SRR13486908	nonvoivoc	B.1.385	B.1.385	B.1.385	B.1.385	exact	yes	yes		pass	20A	B.1	good
+SRR13089080	nonvoivoc	B.1.589	B.1.589	B.1.589	B.1.589	exact	yes	yes		pass	20C	B.1	good
+SRR13062553	nonvoivoc	B.1.265	B.1.265	B.1.265	B.1.265	exact	yes	yes		pass	20C	B.1.265	good
+SRR13004400	nonvoivoc	B.1.264	B.1.264	B.1.264	B.1.264	exact	yes	yes		pass	20C	B.1	good
+SRR13297853	nonvoivoc	B.1.323	B.1.323	B.1.323	B.1.323	exact	yes	yes		pass	20C	B.1	good
+SRR12774785	nonvoivoc	B.1.287	B.1.287	B.1.287	B.1.287	exact	yes	yes		pass	20C	B.1	good
+SRR13126740	nonvoivoc	B.1.384	B.1.384	B.1.384	B.1.384	exact	yes	yes		pass	20A	B.1	mediocre
+SRR13358209	nonvoivoc	B.1.1.440	B.1.1.440	B.1.1.440	B.1.1.440	exact	yes	yes		pass	20B	B.1.1	good
+SRR13687078	nonvoivoc	B.1.1.362	B.1.1.362	B.1.1.362	B.1.1.362	exact	yes	yes		pass	20B	B.1.1	good
+SRR12212912	nonvoivoc	B.1.112	B.1.112	B.1.112	B.1.112	exact	yes	yes		pass	20A	B.1	good
+SRR12901576	nonvoivoc	B.1.515	B.1	B.1	B.1.515	ancestor	no	no		pass	20C	B.1	good
+SRR13433883	nonvoivoc	B.1.258.23	B.1.258.23	B.1.258.23	B.1.258.23	exact	yes	yes		pass	20A	B.1.258.17	mediocre

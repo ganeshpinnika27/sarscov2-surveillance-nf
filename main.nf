@@ -13,7 +13,7 @@ nextflow.enable.dsl = 2
 
 include { FASTP; MINIMAP2_ALIGN; IVAR_TRIM          } from './modules/reads'
 include { IVAR_VARIANTS; IVAR_CONSENSUS             } from './modules/consensus'
-include { SAMPLE_QC; MERGE_QC                       } from './modules/consensus'
+include { MERGE_QC                                  } from './modules/consensus'
 include { NEXTCLADE_DATASET; NEXTCLADE; PANGOLIN    } from './modules/lineage'
 include { MAFFT_ALIGN; SNP_DISTANCES; IQTREE        } from './modules/phylo'
 include { MULTIQC; COLLECT_VERSIONS; MERGE_CONSENSUS } from './modules/report'
@@ -98,16 +98,21 @@ workflow {
     IVAR_VARIANTS(ready_bams, reference, gff)
     IVAR_CONSENSUS(ready_bams, reference)
 
-    qc_in = ready_bams
-        .map { meta, bam, bai -> tuple(meta.id, meta, bam, bai) }
-        .join(IVAR_CONSENSUS.out.fasta.map { meta, fa -> tuple(meta.id, fa) })
-        .map { id, meta, bam, bai, fa -> tuple(meta, bam, bai, fa) }
-
-    SAMPLE_QC(qc_in)
-    MERGE_QC(SAMPLE_QC.out.qc.map { meta, tsv -> tsv }.collect())
+    // QC is produced by IVAR_CONSENSUS itself, from the same alignment.
+    MERGE_QC(IVAR_CONSENSUS.out.qc.map { meta, tsv -> tsv }.collect())
 
     // ---- lineage assignment ------------------------------------------------
-    all_consensus = IVAR_CONSENSUS.out.fasta.map { meta, fa -> fa }.collect()
+    // The consensus channel feeds three things. multiMap splits it explicitly
+    // into one branch per consumer, rather than relying on the same channel
+    // being read several times.
+    IVAR_CONSENSUS.out.fasta
+        .multiMap { meta, fa ->
+            everything: fa
+            per_sample: tuple(meta, fa)
+        }
+        .set { consensus }
+
+    all_consensus = consensus.everything.collect()
     MERGE_CONSENSUS(all_consensus)
 
     NEXTCLADE_DATASET()
@@ -117,7 +122,7 @@ workflow {
     // ---- outbreak phylogeny ------------------------------------------------
     // Only the outbreak dataset gets a tree; lineage panels are unrelated
     // samples and a tree of them would mean nothing.
-    outbreak_consensus = IVAR_CONSENSUS.out.fasta
+    outbreak_consensus = consensus.per_sample
         .filter { meta, fa -> meta.dataset == 'boston' }
         .map { meta, fa -> fa }
         .collect(sort: true)

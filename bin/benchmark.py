@@ -169,9 +169,12 @@ def benchmark_consensus(manifest, consensus, truth_fasta, reference, outdir, thr
         write_fasta(records, tmp / "input.fa")
         aligned_path = tmp / "aligned.fa"
         with open(aligned_path, "w") as fh:
+            # --add, not --addfragments: both the called and the expected
+            # sequences are complete genomes, and --addfragments runs a much
+            # more expensive placement search meant for short reads.
             subprocess.run(
                 ["mafft", "--thread", str(threads), "--keeplength",
-                 "--addfragments", str(tmp / "input.fa"), str(reference)],
+                 "--add", str(tmp / "input.fa"), str(reference)],
                 stdout=fh, stderr=subprocess.DEVNULL, check=True,
             )
         aligned = read_fasta(aligned_path)
@@ -406,7 +409,7 @@ def make_figures(lineage_rows, consensus_rows, qc_rows, outbreak_rows, figdir):
         by_dataset = defaultdict(list)
         for r in consensus_rows:
             by_dataset[r["dataset"]].append(float(r["identity_pct"] or 0))
-        axes[1].boxplot(by_dataset.values(), labels=list(by_dataset.keys()))
+        axes[1].boxplot(by_dataset.values(), tick_labels=list(by_dataset.keys()))
         axes[1].set_ylabel("identity to GenBank (%)")
         axes[1].set_title("Identity by dataset")
         fig.tight_layout()
@@ -433,7 +436,7 @@ def make_figures(lineage_rows, consensus_rows, qc_rows, outbreak_rows, figdir):
         within = [r["snp_distance"] for r in outbreak_rows if r["same_introduction"] == "yes"]
         between = [r["snp_distance"] for r in outbreak_rows if r["same_introduction"] == "no"]
         fig, ax = plt.subplots(figsize=(5.2, 3.4))
-        ax.boxplot([within, between], labels=[f"same\n(n={len(within)})",
+        ax.boxplot([within, between], tick_labels=[f"same\n(n={len(within)})",
                                               f"different\n(n={len(between)})"],
                    showfliers=False)
         for i, values in enumerate((within, between), start=1):

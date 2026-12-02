@@ -1,0 +1,79 @@
+sample	dataset	expected	observed	agrees	completeness_pct	mean_depth	pct_mapped	pipeline_reason	expected_failure_mode
+ERR5556343	voivoc	PASS	PASS	yes	97.30	2450.3	100.00		
+ERR5743893	voivoc	PASS	PASS	yes	96.23	1831.6	100.00		
+ERR5743043	voivoc	PASS	FAIL	no	70.42	22416.9	100.00	completeness 70.4% < 79.0%	
+ERR5771988	voivoc	PASS	FAIL	no	70.52	13170.3	100.00	completeness 70.5% < 79.0%	
+ERR5691945	voivoc	PASS	FAIL	no	70.36	20392.8	100.00	completeness 70.4% < 79.0%	
+ERR5181310	voivoc	PASS	FAIL	no	77.41	10733.6	100.00	completeness 77.4% < 79.0%	
+ERR5181360	voivoc	PASS	FAIL	no	71.06	17463.8	100.00	completeness 71.1% < 79.0%	
+ERR5749609	voivoc	PASS	FAIL	no	68.44	27484.1	100.00	completeness 68.4% < 79.0%	
+SRR13422802	voivoc	PASS	PASS	yes	99.21	1868.7	100.00		
+SRR13422799	voivoc	PASS	PASS	yes	98.95	954.9	100.00		
+SRR13500958	voivoc	PASS	PASS	yes	99.68	964.5	100.00		
+SRR13606410	voivoc	PASS	PASS	yes	99.60	1221.8	100.00		
+SRR13511054	voivoc	PASS	PASS	yes	99.59	1368.2	100.00		
+SRR13603869	voivoc	PASS	PASS	yes	96.50	318.7	100.00		
+SRR14241199	voivoc	PASS	PASS	yes	99.62	2999.9	100.00		
+ERR5405022	voivoc	PASS	PASS	yes	98.28	1258.0	100.00		
+SRR11915959	nonvoivoc	PASS	PASS	yes	98.97	5253.1	100.00		
+SRR12751757	nonvoivoc	PASS	PASS	yes	91.78	4367.3	100.00		
+SRR13129709	nonvoivoc	PASS	PASS	yes	99.60	4673.9	100.00		
+SRR12162365	nonvoivoc	PASS	PASS	yes	99.54	2076.1	100.00		
+SRR12530461	nonvoivoc	PASS	PASS	yes	98.31	5055.5	100.00		
+SRR11577968	nonvoivoc	PASS	PASS	yes	99.60	3956.3	100.00		
+SRR11494584	nonvoivoc	PASS	PASS	yes	99.60	5228.4	100.00		
+SRR13001544	nonvoivoc	PASS	PASS	yes	99.68	1998.2	100.00		
+SRR13195337	nonvoivoc	PASS	PASS	yes	99.60	13263.8	100.00		
+SRR13195265	nonvoivoc	PASS	PASS	yes	99.60	10590.2	100.00		
+SRR13195052	nonvoivoc	PASS	PASS	yes	99.85	3481.9	100.00		
+SRR13526755	nonvoivoc	PASS	PASS	yes	99.60	8936.6	100.00		
+SRR13527262	nonvoivoc	PASS	PASS	yes	94.46	1800.2	100.00		
+SRR13689874	nonvoivoc	PASS	PASS	yes	99.56	2695.0	100.00		
+SRR13690340	nonvoivoc	PASS	PASS	yes	99.79	2888.4	100.00		
+SRR13690003	nonvoivoc	PASS	PASS	yes	99.64	6640.8	100.00		
+SRR12661075	nonvoivoc	PASS	PASS	yes	99.87	28840.0	100.00		
+SRR12763543	nonvoivoc	PASS	PASS	yes	97.02	10322.9	100.00		
+SRR12833927	nonvoivoc	PASS	PASS	yes	98.74	11263.0	100.00		
+SRR12833718	nonvoivoc	PASS	PASS	yes	95.61	5532.3	100.00		
+SRR12192434	nonvoivoc	PASS	PASS	yes	99.82	167.5	100.00		
+SRR13193342	nonvoivoc	PASS	PASS	yes	99.60	1062.2	100.00		
+SRR13373851	nonvoivoc	PASS	PASS	yes	99.60	1563.9	100.00		
+SRR13668148	nonvoivoc	PASS	PASS	yes	96.06	1503.4	100.00		
+SRR13297857	nonvoivoc	PASS	PASS	yes	99.59	373.2	100.00		
+SRR12733606	nonvoivoc	PASS	PASS	yes	99.96	689.3	16.04		
+SRR13486908	nonvoivoc	PASS	PASS	yes	100.00	15673.5	76.39		
+SRR13089080	nonvoivoc	PASS	PASS	yes	99.60	383.0	100.00		
+SRR13062553	nonvoivoc	PASS	PASS	yes	99.60	287.8	100.00		
+SRR13004400	nonvoivoc	PASS	PASS	yes	99.60	479.6	100.00		
+SRR13297853	nonvoivoc	PASS	PASS	yes	99.46	4589.8	100.00		
+SRR12774785	nonvoivoc	PASS	PASS	yes	96.89	251.5	100.00		
+SRR13126740	nonvoivoc	PASS	PASS	yes	91.99	284.1	100.00		
+SRR13358209	nonvoivoc	PASS	PASS	yes	99.07	301.4	100.00		
+SRR13687078	nonvoivoc	PASS	PASS	yes	98.33	298.8	100.00		
+SRR12212912	nonvoivoc	PASS	PASS	yes	98.84	2479.4	100.00		
+SRR12901576	nonvoivoc	PASS	PASS	yes	98.72	3171.6	100.00		
+SRR13433883	nonvoivoc	PASS	PASS	yes	97.61	886.5	100.00		
+SRR16298175	failedqc	FAIL	FAIL	yes	33.92	184.7	16.78	completeness 33.9% < 79.0%	Failed sample, high host contamination (62%)
+SRR16298157	failedqc	FAIL	FAIL	yes	0.00	0.0	0.00	completeness 0.0% < 79.0%; mean depth 0.0x < 20.0x; only 0.0% of reads mapped	Failed sample, low phred score leading to insufficient paired reads
+SRR16298173	failedqc	FAIL	PASS	no	89.69	1050.0	99.28		Failed sample, ambigous sites (Ns) >3000
+SRR16298172	failedqc	FAIL	PASS	no	81.63	21.9	99.62		Failed sample, low coverage
+SRR16298171	failedqc	FAIL	PASS	no	90.40	2675.3	98.80		Failed sample, VADR alert >1
+SRR16298170	failedqc	FAIL	PASS	no	85.87	4641.5	99.34		Failed positive control, ambigous sites (Ns) > 3000, amplicon dropout
+SRR16298169	failedqc	FAIL	PASS	no	85.10	1542.9	89.83		Failed positive control, ambigous sites (Ns) > 3000
+SRR16298168	failedqc	FAIL	PASS	no	98.60	2931.0	94.77		Failed positive control, long stretch of Ns > 100
+SRR16298167	failedqc	FAIL	FAIL	yes	0.00	0.0	3.33	completeness 0.0% < 79.0%; mean depth 0.0x < 20.0x; only 3.3% of reads mapped	Failed negative control (non-template control), contamination
+SRR16298166	failedqc	FAIL	FAIL	yes	0.00	0.1	12.73	completeness 0.0% < 79.0%; mean depth 0.1x < 20.0x	Failed negative control (non-template control), contamination
+SRR16298165	failedqc	FAIL	FAIL	yes	37.65	4167.6	99.63	completeness 37.7% < 79.0%	Failed Negative control (water), contamination
+SRR16298174	failedqc	FAIL	FAIL	yes	0.00	0.4	0.04	completeness 0.0% < 79.0%; mean depth 0.4x < 20.0x; only 0.0% of reads mapped	Failed sample, low coverage, high host contamination (87%)
+SRR16298164	failedqc	FAIL	FAIL	yes	0.00	0.1	0.03	completeness 0.0% < 79.0%; mean depth 0.1x < 20.0x; only 0.0% of reads mapped	Failed sample, high host contamination (96%)
+SRR16298163	failedqc	FAIL	FAIL	yes	0.10	1.0	99.26	completeness 0.1% < 79.0%; mean depth 1.0x < 20.0x	Failed sample, low coverage
+SRR16298162	failedqc	FAIL	FAIL	yes	73.49	17.0	63.30	completeness 73.5% < 79.0%; mean depth 17.0x < 20.0x	Failed sample, low coverage
+SRR16298161	failedqc	FAIL	FAIL	yes	60.41	873.0	68.80	completeness 60.4% < 79.0%	Failed sample, low coverage breadth
+SRR16298160	failedqc	FAIL	PASS	no	81.56	111.8	99.48		Failed sample, ambigous sites (Ns) >3000
+SRR16298159	failedqc	FAIL	FAIL	yes	0.11	0.3	0.25	completeness 0.1% < 79.0%; mean depth 0.3x < 20.0x; only 0.3% of reads mapped	Failed sample, high host contamination (69%)
+SRR16298158	failedqc	FAIL	FAIL	yes	23.17	803.9	37.37	completeness 23.2% < 79.0%	Failed sample, high host contamination (50%)
+SRR12899254	failedqc	FAIL	PASS	no	92.91	2352.8	100.00		Failed sample, frameshift leading to VADR failure
+SRR12973280	failedqc	FAIL	PASS	no	84.63	933.3	100.00		Failed sample, frameshift leading to VADR failure
+SRR13490700	failedqc	FAIL	PASS	no	85.28	1656.2	100.00		Failed sample, frameshift leading to VADR failure
+SRR13499308	failedqc	FAIL	PASS	no	96.08	820.7	100.00		Failed sample, frameshift leading to VADR failure
+SRR13645688	failedqc	FAIL	PASS	no	82.71	729.7	100.00		Failed sample, frameshift leading to VADR failure
