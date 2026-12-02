@@ -1,0 +1,28 @@
+name: pathogen
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # workflow engine
+  - nextflow=26.10.7
+  # read processing and alignment
+  - fastp=1.1.0
+  - minimap2=2.31
+  - samtools=1.21
+  - bcftools=1.21
+  - ivar=1.4.4
+  # lineage assignment and clade QC
+  - pangolin=4.4
+  - nextclade=3.29.1
+  # phylogenetics
+  - mafft=7.526
+  - iqtree=3.1.4
+  # reporting
+  - multiqc=1.35
+  # benchmark analysis (versions left to the solver so the tool pins above stay satisfiable)
+  - pandas
+  - scipy
+  - matplotlib-base
+  - seaborn
+  - biopython
+  - pyyaml

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell scripts
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck
+          shellcheck -S warning scripts/*.sh run_all.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q bin tests
+          pip install ruff
+          ruff check bin tests --select E9,F63,F7,F82
+
+  test:
+    name: Pipeline smoke test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up the pathogen environment
+        uses: mamba-org/setup-micromamba@v1
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+
+      - name: Download the reference and primer schemes
+        run: bash scripts/00_download.sh --refs-only
+
+      - name: Build synthetic test data
+        run: python tests/make_synthetic.py
+
+      - name: Run the pipeline
+        run: nextflow run main.nf -profile local,test
+
+      - name: Check results against the planted truth
+        run: python tests/check_test_run.py --truth tests/data/truth.tsv --results results_test
+
+      - name: Upload results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-test-output
+          path: |
+            results_test/
+            .nextflow.log
+          retention-days: 7
